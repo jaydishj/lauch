@@ -1,73 +1,329 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#123b25" />
-  <meta http-equiv="refresh" content="5;url=https://gree-sams-trszhqtbdvzpczww3gnf9n.streamlit.app/" />
-  <title>GREEN SAMS | Launching...</title>
-  <style>
-    :root { --forest:#123b25; --green:#237a3b; --gold:#e5b52e; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; padding:22px; display:grid; place-items:center;
-      font-family:Arial,Helvetica,sans-serif; color:#183322;
-      background:radial-gradient(circle at 50% 0%,#e7f4d9 0,#f5f8ef 52%,#e9f0e5 100%);
-    }
-    .panel {
-      width:min(680px,100%); text-align:center; padding:clamp(28px,6vw,58px);
-      background:#fff; border:1px solid #dce8d7; border-radius:26px;
-      box-shadow:0 24px 70px rgba(18,59,37,.13);
-    }
-    .logo { width:min(230px,62vw); aspect-ratio:1; object-fit:contain; background:#000;
-      border-radius:18px; display:block; margin:0 auto 22px; }
-    .eyebrow { color:var(--green); font-size:12px; letter-spacing:3px; font-weight:bold; }
-    h1 { color:var(--forest); font-size:clamp(34px,7vw,54px); margin:12px 0 8px; }
-    p { color:#607365; line-height:1.65; }
-    .count { color:var(--green); font-size:clamp(48px,10vw,76px); font-weight:800; margin:18px 0 4px; }
-    .bar { height:9px; background:#e8efe4; border-radius:99px; overflow:hidden; margin:22px 0; }
-    .progress { height:100%; width:0%; background:linear-gradient(90deg,#237a3b,#9bd447); border-radius:99px; }
-    .button { display:inline-block; margin-top:10px; padding:15px 26px; border-radius:12px;
-      background:linear-gradient(135deg,#287d3e,#14532d); color:#fff; text-decoration:none; font-weight:bold; }
-    .small { font-size:12px; color:#819083; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GREEN SAMS | Application Launcher</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #031b11, #0b4228, #061b12);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    padding: 45px 30px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 60px rgba(0,0,0,0.4);
+}
+
+.logo {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: #65ed94;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #c0d9ca;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.description {
+    color: #d5e8dc;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.launch-btn {
+    background: linear-gradient(135deg, #27d76c, #11a94e);
+    color: #032513;
+    padding: 16px 35px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.launch-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 5px 25px rgba(39,215,108,0.4);
+}
+
+.timer {
+    font-size: 75px;
+    font-weight: bold;
+    color: #70f6a1;
+    margin: 20px 0;
+}
+
+.status {
+    color: #d0e8d9;
+    font-size: 15px;
+    min-height: 25px;
+    margin-bottom: 25px;
+}
+
+.progress {
+    width: 100%;
+    height: 10px;
+    background: #244b35;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #20c968, #8bffad);
+    border-radius: 20px;
+    transition: width 1s linear;
+}
+
+.success-icon {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.success-title {
+    color: #68f79b;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.open-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 16px 30px;
+    border-radius: 50px;
+    background: #25d366;
+    color: #042513;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.open-btn:hover {
+    background: #8affae;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    margin-top: 40px;
+    color: #83a995;
+    font-size: 12px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(47,215,113,0.13);
+    color: #8bffae;
+    border: 1px solid rgba(47,215,113,0.3);
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+</style>
 </head>
+
 <body>
-  <main class="panel">
-    <img class="logo" src="green%20sams%20logo.jpg" alt="GREEN SAMS logo" onerror="this.style.display='none'">
-    <div class="eyebrow">SEMINARY GARDEN MANAGEMENT SYSTEM</div>
+
+<div class="container">
+
+    <div class="logo">🌿</div>
+
     <h1>GREEN SAMS</h1>
-    <p>Plant • Garden • Growth • Sustainability</p>
-    <div class="count"><span id="seconds">5</span><span style="font-size:24px"> sec</span></div>
-    <p id="status">Your application is launching. Please wait...</p>
-    <div class="bar"><div class="progress" id="progress"></div></div>
-    <a class="button" id="launchNow" href="https://gree-sams-trszhqtbdvzpczww3gnf9n.streamlit.app/">Open application now →</a>
-    <p class="small">You will be redirected automatically in a few seconds.</p>
-  </main>
-  <script>
-    const appURL = "https://gree-sams-trszhqtbdvzpczww3gnf9n.streamlit.app/";
-    let remaining = 5;
-    const seconds = document.getElementById("seconds");
-    const progress = document.getElementById("progress");
+
+    <p class="subtitle">
+        SMART GARDEN MANAGEMENT SYSTEM
+    </p>
+
+    <div class="tag">AI POWERED APPLICATION</div>
+
+    <!-- Initial Launch Screen -->
+
+    <div id="initial">
+
+        <p class="description">
+            Welcome to Green SAMS!<br>
+            Your smart garden management platform
+            is ready to initialize.
+        </p>
+
+        <button class="launch-btn" onclick="startLaunch()">
+            🚀 LAUNCH APPLICATION
+        </button>
+
+    </div>
+
+
+    <!-- Countdown Screen -->
+
+    <div id="loading" class="hidden">
+
+        <p style="color:#b9d8c4;">
+            INITIALIZING YOUR APPLICATION
+        </p>
+
+        <div class="timer">
+            <span id="timer">15</span>
+        </div>
+
+        <p class="status" id="status">
+            Initializing system...
+        </p>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p style="font-size:12px;color:#9cbca8;">
+            Please wait while the launch sequence completes.
+        </p>
+
+    </div>
+
+
+    <!-- Success Screen -->
+
+    <div id="completed" class="hidden">
+
+        <div class="success-icon">✅</div>
+
+        <p class="success-title">
+            SUCCESSFULLY LAUNCHED!
+        </p>
+
+        <p style="color:#c4ddce;line-height:1.7;">
+            Your Green SAMS application<br>
+            is ready to access.
+        </p>
+
+        <a
+            href="https://gree-sams-trszhqtbdvzpczww3gnf9n.streamlit.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="open-btn">
+
+            🌿 OPEN GREEN SAMS APP
+
+        </a>
+
+        <p style="font-size:12px;color:#9cbca8;margin-top:20px;">
+            Click above to enter your smart garden dashboard.
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+        <p>GREEN PASTURES | AI & LIFE SCIENCE INNOVATION</p>
+        <p style="margin-top:8px;">© 2026 All Rights Reserved</p>
+    </div>
+
+</div>
+
+
+<script>
+
+function startLaunch() {
+
+    const initial = document.getElementById("initial");
+    const loading = document.getElementById("loading");
+    const completed = document.getElementById("completed");
+
+    const timer = document.getElementById("timer");
     const status = document.getElementById("status");
-    const launchNow = document.getElementById("launchNow");
+    const progressBar = document.getElementById("progressBar");
 
-    launchNow.addEventListener("click", function(event) {
-      event.preventDefault();
-      status.textContent = "Opening GREEN SAMS...";
-      window.location.href = appURL;
-    });
+    initial.classList.add("hidden");
+    loading.classList.remove("hidden");
+    completed.classList.add("hidden");
 
-    const timer = setInterval(() => {
-      remaining -= 1;
-      seconds.textContent = remaining;
-      progress.style.width = ((5 - remaining) / 5 * 100) + "%";
-      if (remaining <= 0) {
-        clearInterval(timer);
-        status.textContent = "Redirecting to GREEN SAMS...";
-        window.location.replace(appURL);
-      }
+    let seconds = 15;
+
+    const messages = [
+        "Initializing application...",
+        "Loading system components...",
+        "Connecting application services...",
+        "Preparing garden dashboard...",
+        "Loading plant management modules...",
+        "Optimizing system performance...",
+        "Finalizing launch sequence..."
+    ];
+
+    timer.textContent = seconds;
+
+    status.textContent = messages[0];
+
+    const countdown = setInterval(function() {
+
+        seconds--;
+
+        timer.textContent = seconds;
+
+        let progress = ((15 - seconds) / 15) * 100;
+
+        progressBar.style.width = progress + "%";
+
+        let messageIndex = Math.min(
+            Math.floor((15 - seconds) / 2.5),
+            messages.length - 1
+        );
+
+        status.textContent = messages[messageIndex];
+
+        if (seconds <= 0) {
+
+            clearInterval(countdown);
+
+            loading.classList.add("hidden");
+
+            completed.classList.remove("hidden");
+
+        }
+
     }, 1000);
-  </script>
+
+}
+
+</script>
+
 </body>
 </html>
